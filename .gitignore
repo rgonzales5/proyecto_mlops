@@ -4,9 +4,7 @@ __pycache__/
 mlflow_local/
 mlruns/
 mlartifacts/
-data/
 *.pkl
 *.joblib
-*.parquet
-*.csv
 .env
+/data
