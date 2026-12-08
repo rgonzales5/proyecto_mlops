@@ -1,0 +1,12 @@
+
+# 2026-12-06T00:25:07
+$ docker image ls churn-service:local
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+churn-service:local   c0de266100dc       1.27GB          287MB        
+
+
+# 2026-12-06T00:38:06
+$ docker image ls churn-service:local
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+churn-service:local   36ab935a5931       1.27GB          287MB   U    
+

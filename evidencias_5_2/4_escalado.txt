@@ -1,0 +1,74 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261208002903
+Nombre de usuario: ROLANDO\rgonz
+Usuario RunAs: ROLANDO\rgonz
+Nombre de la configuración: 
+Máquina: ROLANDO (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 20488
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es evidencias_5_2\4_escalado.txt
+PS D:\proydennis> kubectl get deployment churn-service
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+churn-service   3/3     3            3           2d
+PS D:\proydennis> kubectl scale deployment churn-service --replicas=5
+deployment.apps/churn-service scaled
+PS D:\proydennis> kubectl get pods -l app=churn-service -w
+NAME                             READY   STATUS              RESTARTS        AGE
+churn-service-68db694bf5-bg9jz   1/1     Running             12 (110m ago)   47h
+churn-service-68db694bf5-cqc7x   0/1     ContainerCreating   0               11s
+churn-service-68db694bf5-fklkt   1/1     Running             0               15m
+churn-service-68db694bf5-vkj28   1/1     Running             13 (110m ago)   47h
+churn-service-68db694bf5-xdljs   0/1     ContainerCreating   0               10s
+churn-service-68db694bf5-xdljs   0/1     ContainerCreating   0               11s
+churn-service-68db694bf5-cqc7x   0/1     Running             0               17s
+churn-service-68db694bf5-xdljs   0/1     Running             0               16s
+churn-service-68db694bf5-cqc7x   1/1     Running             0               25s
+churn-service-68db694bf5-cqc7x   1/1     Running             0               25s
+churn-service-68db694bf5-xdljs   1/1     Running             0               27s
+churn-service-68db694bf5-xdljs   1/1     Running             0               28s
+PS D:\proydennis> ErrorTerminación(): "Se ha detenido la canalización."
+>> ErrorTerminación(): "Se ha detenido la canalización."
+PS D:\proydennis> kubectl get deployment churn-service
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+churn-service   5/5     5            5           2d
+PS D:\proydennis> kubectl get pods -l app=churn-service -o wide
+NAME                             READY   STATUS    RESTARTS        AGE     IP          NODE             NOMINATED NODE   READINESS GATES
+churn-service-68db694bf5-bg9jz   1/1     Running   12 (113m ago)   47h     10.1.0.63   docker-desktop   <none>           <none>
+churn-service-68db694bf5-cqc7x   1/1     Running   0               2m29s   10.1.0.68   docker-desktop   <none>           <none>
+churn-service-68db694bf5-fklkt   1/1     Running   0               17m     10.1.0.67   docker-desktop   <none>           <none>
+churn-service-68db694bf5-vkj28   1/1     Running   13 (113m ago)   47h     10.1.0.65   docker-desktop   <none>           <none>
+churn-service-68db694bf5-xdljs   1/1     Running   0               2m28s   10.1.0.69   docker-desktop   <none>           <none>
+PS D:\proydennis> 1..50 | ForEach-Object { (Invoke-RestMethod http://localhost:8000/health -DisableKeepAlive).pod } | Group-Object | Select-Object Count, Name | Format-Table -AutoSize
+
+Count Name
+----- ----
+   11 churn-service-68db694bf5-vkj28
+   12 churn-service-68db694bf5-bg9jz
+   13 churn-service-68db694bf5-xdljs
+    6 churn-service-68db694bf5-cqc7x
+    8 churn-service-68db694bf5-fklkt
+
+
+PS D:\proydennis> kubectl scale deployment churn-service --replicas=3
+
+PS D:\proydennis> kubectl get pods -l app=churn-service -w
+
+PS D:\proydennis> ErrorTerminación(): "Se ha detenido la canalización."
+>> ErrorTerminación(): "Se ha detenido la canalización."
+PS D:\proydennis> kubectl get deployment churn-service
+
+PS D:\proydennis> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261208003948
+**********************

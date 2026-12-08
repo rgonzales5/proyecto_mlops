@@ -1,0 +1,12 @@
+﻿.venv/
+__pycache__/
+.ipynb_checkpoints/
+mlflow_local/
+mlruns/
+mlartifacts/
+data/
+*.pkl
+*.joblib
+*.parquet
+*.csv
+.env

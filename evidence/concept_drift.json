@@ -1,0 +1,108 @@
+{
+  "baseline_f1": 0.6311207834602829,
+  "threshold": 0.5680087051142546,
+  "drop": 0.1,
+  "sustain": 3,
+  "drift_at": 5,
+  "alarm_batch": 7,
+  "p_lote_sano_bajo_umbral": 0.035,
+  "p_falsa_alarma_3_seguidos": 4.287500000000001e-05,
+  "batches": [
+    {
+      "lote": 0,
+      "severidad": 0.0,
+      "f1": 0.67,
+      "tasa_churn_real": 0.27,
+      "tasa_churn_predicha": 0.39666666666666667,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 1,
+      "severidad": 0.0,
+      "f1": 0.6595744680851063,
+      "tasa_churn_real": 0.26,
+      "tasa_churn_predicha": 0.36666666666666664,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 2,
+      "severidad": 0.0,
+      "f1": 0.5671641791044776,
+      "tasa_churn_real": 0.26,
+      "tasa_churn_predicha": 0.41,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 3,
+      "severidad": 0.0,
+      "f1": 0.6326530612244898,
+      "tasa_churn_real": 0.26,
+      "tasa_churn_predicha": 0.3933333333333333,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 4,
+      "severidad": 0.0,
+      "f1": 0.631578947368421,
+      "tasa_churn_real": 0.26666666666666666,
+      "tasa_churn_predicha": 0.36666666666666664,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 5,
+      "severidad": 0.15,
+      "f1": 0.5662100456621004,
+      "tasa_churn_real": 0.34,
+      "tasa_churn_predicha": 0.39,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 6,
+      "severidad": 0.3,
+      "f1": 0.5462184873949579,
+      "tasa_churn_real": 0.41,
+      "tasa_churn_predicha": 0.38333333333333336,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 7,
+      "severidad": 0.44999999999999996,
+      "f1": 0.4925373134328358,
+      "tasa_churn_real": 0.48333333333333334,
+      "tasa_churn_predicha": 0.41,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 8,
+      "severidad": 0.6,
+      "f1": 0.44015444015444016,
+      "tasa_churn_real": 0.49333333333333335,
+      "tasa_churn_predicha": 0.37,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 9,
+      "severidad": 0.6,
+      "f1": 0.4727272727272727,
+      "tasa_churn_real": 0.52,
+      "tasa_churn_predicha": 0.39666666666666667,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 10,
+      "severidad": 0.6,
+      "f1": 0.44285714285714284,
+      "tasa_churn_real": 0.5333333333333333,
+      "tasa_churn_predicha": 0.4,
+      "data_drift": "VERDE"
+    },
+    {
+      "lote": 11,
+      "severidad": 0.6,
+      "f1": 0.41198501872659177,
+      "tasa_churn_real": 0.52,
+      "tasa_churn_predicha": 0.37,
+      "data_drift": "VERDE"
+    }
+  ]
+}

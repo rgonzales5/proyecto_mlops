@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+  labels: {app: mlflow}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: mlflow}
+  template:
+    metadata:
+      labels: {app: mlflow}
+    spec:
+      containers:
+      - name: mlflow
+        image: ghcr.io/mlflow/mlflow:v2.14.3
+        command: ["mlflow", "server"]
+        args:
+          - "--backend-store-uri=sqlite:////mlflow/mlflow.db"
+          - "--serve-artifacts"
+          - "--artifacts-destination=/mlflow/mlartifacts"
+          - "--default-artifact-root=mlflow-artifacts:/"
+          - "--host=0.0.0.0"
+          - "--port=5000"
+        ports: [{containerPort: 5000}]
+        volumeMounts:
+        - {name: data, mountPath: /mlflow}
+        readinessProbe:
+          httpGet: {path: /health, port: 5000}
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: {path: /health, port: 5000}
+          initialDelaySeconds: 30
+          periodSeconds: 15
+        resources:
+          requests: {cpu: "200m", memory: "512Mi"}
+          limits:   {cpu: "1",    memory: "1Gi"}
+      volumes:
+      - name: data
+        persistentVolumeClaim: {claimName: mlflow-pvc}

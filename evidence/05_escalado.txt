@@ -1,0 +1,62 @@
+
+# 2026-12-06T00:26:24
+$ kubectl scale deployment churn-service --replicas=5
+deployment.apps/churn-service scaled
+
+
+# 2026-12-06T00:26:53
+$ kubectl get pods -l app=churn-service
+NAME                            READY   STATUS    RESTARTS   AGE
+churn-service-58994fb89-cjn8q   1/1     Running   0          29s
+churn-service-58994fb89-ddgl8   1/1     Running   0          29s
+churn-service-58994fb89-dzrr5   1/1     Running   0          98s
+churn-service-58994fb89-vqfzc   1/1     Running   0          98s
+churn-service-58994fb89-vxktt   1/1     Running   0          55s
+
+
+# 2026-12-06T00:26:55
+Reparto con 5: {"churn-service-58994fb89-ddgl8": 6, "churn-service-58994fb89-dzrr5": 12, "churn-service-58994fb89-cjn8q": 7, "churn-service-58994fb89-vxktt": 15, "churn-service-58994fb89-vqfzc": 10}
+
+# 2026-12-06T00:26:56
+$ kubectl scale deployment churn-service --replicas=3
+deployment.apps/churn-service scaled
+
+
+# 2026-12-06T00:27:13
+$ kubectl get pods -l app=churn-service
+NAME                            READY   STATUS    RESTARTS   AGE
+churn-service-58994fb89-dzrr5   1/1     Running   0          118s
+churn-service-58994fb89-vqfzc   1/1     Running   0          118s
+churn-service-58994fb89-vxktt   1/1     Running   0          75s
+
+
+# 2026-12-06T00:39:58
+$ kubectl scale deployment churn-service --replicas=5
+deployment.apps/churn-service scaled
+
+
+# 2026-12-06T00:40:25
+$ kubectl get pods -l app=churn-service
+NAME                             READY   STATUS    RESTARTS   AGE
+churn-service-68db694bf5-bg9jz   1/1     Running   0          2m16s
+churn-service-68db694bf5-jmm47   1/1     Running   0          54s
+churn-service-68db694bf5-jxmbf   1/1     Running   0          27s
+churn-service-68db694bf5-r7mjx   1/1     Running   0          27s
+churn-service-68db694bf5-vkj28   1/1     Running   0          114s
+
+
+# 2026-12-06T00:40:27
+Reparto con 5: {"churn-service-68db694bf5-jmm47": 8, "churn-service-68db694bf5-bg9jz": 7, "churn-service-68db694bf5-jxmbf": 11, "churn-service-68db694bf5-vkj28": 11, "churn-service-68db694bf5-r7mjx": 13}
+
+# 2026-12-06T00:40:30
+$ kubectl scale deployment churn-service --replicas=3
+deployment.apps/churn-service scaled
+
+
+# 2026-12-06T00:40:51
+$ kubectl get pods -l app=churn-service
+NAME                             READY   STATUS    RESTARTS   AGE
+churn-service-68db694bf5-bg9jz   1/1     Running   0          2m42s
+churn-service-68db694bf5-jmm47   1/1     Running   0          80s
+churn-service-68db694bf5-vkj28   1/1     Running   0          2m20s
+

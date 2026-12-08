@@ -1,0 +1,148 @@
+{
+  "status": "VERDE",
+  "any_drift": false,
+  "drifted": [],
+  "warned": [],
+  "n_rows": 500,
+  "columns": {
+    "tenure": {
+      "test": "KS",
+      "stat": 0.03317358892438765,
+      "p": 0.6792346387610999,
+      "threshold_p": 0.016666666666666666,
+      "psi_info": 0.019956520482803046,
+      "drift": false,
+      "warn": false
+    },
+    "MonthlyCharges": {
+      "test": "KS",
+      "stat": 0.03534256301029464,
+      "p": 0.6009624263358241,
+      "threshold_p": 0.016666666666666666,
+      "psi_info": 0.042008639724246816,
+      "drift": false,
+      "warn": false
+    },
+    "TotalCharges": {
+      "test": "KS",
+      "stat": 0.037465261130152236,
+      "p": 0.5274000744706829,
+      "threshold_p": 0.016666666666666666,
+      "psi_info": 0.02352043923408479,
+      "drift": false,
+      "warn": false
+    },
+    "SeniorCitizen": {
+      "test": "PSI",
+      "value": 5.322899446712816e-05,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "gender": {
+      "test": "PSI",
+      "value": 2.821798858105171e-06,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "Partner": {
+      "test": "PSI",
+      "value": 0.00028138256625278484,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "Dependents": {
+      "test": "PSI",
+      "value": 0.0001737973179799563,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "PhoneService": {
+      "test": "PSI",
+      "value": 0.005599787592398103,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "MultipleLines": {
+      "test": "PSI",
+      "value": 0.007728659047050905,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "InternetService": {
+      "test": "PSI",
+      "value": 0.0009094223677372209,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "OnlineSecurity": {
+      "test": "PSI",
+      "value": 0.0026488656635766414,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "OnlineBackup": {
+      "test": "PSI",
+      "value": 0.0043669966846674665,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "DeviceProtection": {
+      "test": "PSI",
+      "value": 0.002966836751737501,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "TechSupport": {
+      "test": "PSI",
+      "value": 0.0009308468999115176,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "StreamingTV": {
+      "test": "PSI",
+      "value": 0.001565099984461442,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "StreamingMovies": {
+      "test": "PSI",
+      "value": 0.003622519404421975,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "Contract": {
+      "test": "PSI",
+      "value": 0.002852136216600159,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "PaperlessBilling": {
+      "test": "PSI",
+      "value": 0.000721019466595348,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    },
+    "PaymentMethod": {
+      "test": "PSI",
+      "value": 0.004940589907277982,
+      "threshold": 0.2,
+      "drift": false,
+      "warn": false
+    }
+  }
+}

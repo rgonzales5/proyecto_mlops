@@ -1,0 +1,42 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261208000938
+Nombre de usuario: ROLANDO\rgonz
+Usuario RunAs: ROLANDO\rgonz
+Nombre de la configuración: 
+Máquina: ROLANDO (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 24852
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es evidencias_5_2\3_trafico_durante_borrado.txt
+PS D:\proydennis> cls
+PS D:\proydennis> Start-Transcript -Path evidencias_5_2\3_autorreparacion.txt
+La transcripción ha comenzado. El archivo de salida es evidencias_5_2\3_autorreparacion.txt
+PS D:\proydennis> kubectl get pods -l app=churn-service
+NAME                             READY   STAT
+US    RESTARTS       AGE
+churn-service-68db694bf5-bg9jz   1/1     Runn
+ing   12 (93m ago)   47h
+churn-service-68db694bf5-jmm47   1/1     Runn
+ing   13 (93m ago)   47h
+churn-service-68db694bf5-vkj28   1/1     Runn
+ing   13 (93m ago)   47h
+PS D:\proydennis> kubectl delete pod churn-service-68db694bf5-jmm47
+pod "churn-service-68db694bf5-jmm47" deleted from default namespace
+PS D:\proydennis> kubectl get pods -l app=churn-service -w
+NAME                             READY   STATUS    RESTARTS       AGE
+churn-service-68db694bf5-bg9jz   1/1     Running   12 (96m ago)   47h
+churn-service-68db694bf5-fklkt   1/1     Running   0              85s
+churn-service-68db694bf5-vkj28   1/1     Running   13 (96m ago)   47h
+PS D:\proydennis> ErrorTerminación(): "Se ha detenido la canalización."
+>> ErrorTerminación(): "Se ha detenido la canalización."
+PS D:\proydennis> Stop-Transcript
+La transcripción se ha detenido. El archivo de salida es D:\proydennis\evidencias_5_2\3_autorreparacion.txt

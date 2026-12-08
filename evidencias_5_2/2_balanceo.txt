@@ -1,0 +1,65 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261207235930
+Nombre de usuario: ROLANDO\rgonz
+Usuario RunAs: ROLANDO\rgonz
+Nombre de la configuración: 
+Máquina: ROLANDO (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 11692
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es evidencias_5_2\2_balanceo.txt
+PS D:\proydennis> $body = '[{"gender":"Male","SeniorCitizen":0,"Partner":"No","Dependents":"No","tenure":2,"PhoneService":"Yes","MultipleLines":"No","InternetService":"Fiber optic","OnlineSecurity":"No","OnlineBackup":"No","DeviceProtection":"No","TechSupport":"No","StreamingTV":"No","StreamingMovies":"No","Contract":"Month-to-month","PaperlessBilling":"Yes","PaymentMethod":"Electronic check","MonthlyCharges":95,"TotalCharges":190}]'
+PS D:\proydennis> $pods = 1..30 | ForEach-Object { $j = Invoke-RestMethod http://localhost:8000/predict -Method Post -Body $body -ContentType "application/json" -DisableKeepAlive; "peticion {0}: pod={1} prediccion={2} version={3}" -f $_, $j.pod, ($j.predictions -join ','), $j.version | Write-Host; $j.pod }
+peticion 1: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 2: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 3: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 4: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 5: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 6: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 7: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 8: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 9: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 10: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 11: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 12: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 13: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 14: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 15: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 16: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 17: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 18: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 19: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 20: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 21: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 22: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 23: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 24: pod=churn-service-68db694bf5-bg9jz prediccion=1 version=5
+peticion 25: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 26: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 27: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+peticion 28: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 29: pod=churn-service-68db694bf5-jmm47 prediccion=1 version=5
+peticion 30: pod=churn-service-68db694bf5-vkj28 prediccion=1 version=5
+PS D:\proydennis> $pods | Group-Object | Select-Object Count, Name | Format-Table -AutoSize
+
+Count Name
+----- ----
+   12 churn-service-68db694bf5-vkj28
+   11 churn-service-68db694bf5-jmm47
+    7 churn-service-68db694bf5-bg9jz
+
+
+PS D:\proydennis> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261208000700
+**********************

@@ -1,0 +1,40 @@
+
+# 2026-12-06T00:25:57
+$ kubectl delete pod churn-service-58994fb89-58pj2 --wait=false
+pod "churn-service-58994fb89-58pj2" deleted from default namespace
+
+
+# 2026-12-06T00:26:23
+$ kubectl get pods -l app=churn-service
+NAME                            READY   STATUS    RESTARTS   AGE
+churn-service-58994fb89-dzrr5   1/1     Running   0          68s
+churn-service-58994fb89-vqfzc   1/1     Running   0          68s
+churn-service-58994fb89-vxktt   1/1     Running   0          25s
+
+
+# 2026-12-06T00:26:23
+Pod eliminado: churn-service-58994fb89-58pj2
+Pod(s) nuevo(s) creados por el ReplicaSet: ['churn-service-58994fb89-vxktt']
+Recuperacion a 3 pods listos en 21.5 s
+Peticiones durante la prueba: 113  OK: 113  fallidas: 0
+Pods que atendieron: {'churn-service-58994fb89-vqfzc': 47, 'churn-service-58994fb89-dzrr5': 55, 'churn-service-58994fb89-58pj2': 6, 'churn-service-58994fb89-vxktt': 5}
+
+# 2026-12-06T00:39:31
+$ kubectl delete pod churn-service-68db694bf5-8c68t --wait=false
+pod "churn-service-68db694bf5-8c68t" deleted from default namespace
+
+
+# 2026-12-06T00:39:57
+$ kubectl get pods -l app=churn-service
+NAME                             READY   STATUS    RESTARTS   AGE
+churn-service-68db694bf5-bg9jz   1/1     Running   0          108s
+churn-service-68db694bf5-jmm47   1/1     Running   0          26s
+churn-service-68db694bf5-vkj28   1/1     Running   0          86s
+
+
+# 2026-12-06T00:39:57
+Pod eliminado: churn-service-68db694bf5-8c68t
+Pod(s) nuevo(s) creados por el ReplicaSet: ['churn-service-68db694bf5-jmm47']
+Recuperacion a 3 pods listos en 22.4 s
+Peticiones durante la prueba: 119  OK: 119  fallidas: 0
+Pods que atendieron: {'churn-service-68db694bf5-8c68t': 9, 'churn-service-68db694bf5-vkj28': 48, 'churn-service-68db694bf5-bg9jz': 55, 'churn-service-68db694bf5-jmm47': 7}

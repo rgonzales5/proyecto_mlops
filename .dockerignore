@@ -1,0 +1,12 @@
+.venv
+data
+mlflow_local
+mlruns
+evidence
+*.ipynb
+.ipynb_checkpoints
+__pycache__
+.git
+ui
+k8s
+tests

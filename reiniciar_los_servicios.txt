@@ -1,0 +1,25 @@
+1.- levantar docker
+2.-
+cd D:\proydennis
+kubectl config use-context docker-desktop
+kubectl get pods
+
+3.- probar mlflorw y las api
+curl.exe http://localhost:5000/health
+curl.exe http://localhost:8000/ready
+
+4.- lanzar 
+cd D:\proydennis
+$env:SERVICE_URL = "http://localhost:8000"
+.\.venv\Scripts\python -m streamlit run ui/app.py --server.port=8501 --server.headless=true
+y dejar abierta en una ventana
+
+
+5.- 
+Abre localhost:8501 para las predicciones y localhost:5000 para MLflow
+
+abrir el proyecto en jupyter
+D:\proydennis>.venv\scripts\activate
+
+(.venv) D:\proydennis>jupyter labs
+

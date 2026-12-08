@@ -1,0 +1,12 @@
+
+# 2026-12-06T00:18:58
+$ kubectl get pods -l app=mlflow
+NAME                      READY   STATUS    RESTARTS   AGE
+mlflow-7987b944f9-w6kk2   1/1     Running   0          35m
+
+
+# 2026-12-06T00:37:50
+$ kubectl get pods -l app=mlflow
+NAME                      READY   STATUS    RESTARTS   AGE
+mlflow-7987b944f9-w6kk2   1/1     Running   0          53m
+

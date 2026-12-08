@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: churn-service
+  labels: {app: churn-service}
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: churn-service}
+  template:
+    metadata:
+      labels: {app: churn-service}
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+      - name: api
+        image: churn-service:local
+        imagePullPolicy: Never
+        ports: [{containerPort: 8000}]
+        env:
+        - {name: MLFLOW_TRACKING_URI, value: "http://mlflow:5000"}
+        - {name: MODEL_NAME, value: "telco-churn"}
+        - {name: MODEL_ALIAS, value: "production"}
+        readinessProbe:
+          httpGet: {path: /ready, port: 8000}
+          initialDelaySeconds: 5
+          periodSeconds: 3
+        livenessProbe:
+          httpGet: {path: /health, port: 8000}
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          failureThreshold: 3
+        lifecycle:
+          preStop:
+            exec: {command: ["sleep", "5"]}
+        resources:
+          requests: {cpu: "100m", memory: "384Mi"}
+          limits:   {cpu: "1",    memory: "1Gi"}

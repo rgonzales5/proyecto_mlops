@@ -1,0 +1,16 @@
+{
+  "model": "telco-churn",
+  "alias": "production",
+  "version": "5",
+  "run_id": "995afbd52515495bb2615121fae16e4f",
+  "experiment": "telco-churn",
+  "metrics": {
+    "cv_f1": 0.637069510385144,
+    "cv_f1_std": 0.018037952283290463,
+    "f1": 0.6311207834602829,
+    "precision": 0.5321100917431193,
+    "recall": 0.7754010695187166,
+    "accuracy": 0.759403832505323,
+    "roc_auc": 0.8422589061975251
+  }
+}

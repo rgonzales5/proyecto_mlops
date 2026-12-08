@@ -1,0 +1,32 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261207235438
+Nombre de usuario: ROLANDO\rgonz
+Usuario RunAs: ROLANDO\rgonz
+Nombre de la configuración: 
+Máquina: ROLANDO (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 11692
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es evidencias_5_2\1_replicas_running.txt
+PS D:\proydennis> kubectl get deployment churn-service
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+churn-service   3/3     3            3           47h
+PS D:\proydennis> kubectl get pods -l app=churn-service -o wide
+churn-service-68db694bf5-vkj28   1/1     Running   13 (76m ago)   47h   10.1.0.65   docker-desktop   <none>           <n
+one>
+PS D:\proydennis> kubectl get svc churn-service
+
+PS D:\proydennis> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261207235740
+**********************

@@ -1,0 +1,40 @@
+
+# 2026-12-06T00:25:52
+$ kubectl get pods -l app=churn-service -o wide
+NAME                            READY   STATUS    RESTARTS   AGE   IP         NODE             NOMINATED NODE   READINESS GATES
+churn-service-58994fb89-58pj2   1/1     Running   0          37s   10.1.0.7   docker-desktop   <none>           <none>
+churn-service-58994fb89-dzrr5   1/1     Running   0          37s   10.1.0.8   docker-desktop   <none>           <none>
+churn-service-58994fb89-vqfzc   1/1     Running   0          37s   10.1.0.9   docker-desktop   <none>           <none>
+
+
+# 2026-12-06T00:25:53
+$ kubectl get deploy,svc churn-service
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/churn-service   3/3     3            3           39s
+
+NAME                    TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/churn-service   LoadBalancer   10.105.232.129   localhost     8000:30714/TCP   39s
+
+
+# 2026-12-06T00:25:53
+SERVICE_URL=http://localhost:8000
+
+# 2026-12-06T00:39:26
+$ kubectl get pods -l app=churn-service -o wide
+NAME                             READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+churn-service-68db694bf5-8c68t   1/1     Running   0          34s   10.1.0.15   docker-desktop   <none>           <none>
+churn-service-68db694bf5-bg9jz   1/1     Running   0          77s   10.1.0.13   docker-desktop   <none>           <none>
+churn-service-68db694bf5-vkj28   1/1     Running   0          55s   10.1.0.14   docker-desktop   <none>           <none>
+
+
+# 2026-12-06T00:39:26
+$ kubectl get deploy,svc churn-service
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/churn-service   3/3     3            3           14m
+
+NAME                    TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/churn-service   LoadBalancer   10.105.232.129   localhost     8000:30714/TCP   14m
+
+
+# 2026-12-06T00:39:26
+SERVICE_URL=http://localhost:8000
